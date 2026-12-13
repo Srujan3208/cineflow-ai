@@ -1,33 +1,77 @@
-# CineFlow AI — Prompt to Video
+# CineFlow AI — Prompt-to-Video
 
-Responsive prompt-to-video frontend with a Python rendering worker.
+CineFlow AI is a prompt-to-video application concept with a web frontend and a separate Python rendering worker for long-running video-generation jobs.
 
-## Frontend
-- Static app in `web/index.html`
-- Vercel deployment: repository root, output directory `web`, no build command
+## Problem it addresses
 
-## Backend
-The Flask worker in `worker/` runs long video-rendering jobs and must be deployed to a persistent container host (Render/Railway or equivalent), not Vercel serverless.
+Video rendering can be resource-intensive and take longer than a normal web request. CineFlow separates the interactive web experience from background rendering so that long jobs can be processed outside the frontend hosting runtime.
 
-## Current status
-The frontend source and Vercel configuration are committed. Backend source is still being uploaded. The UI currently requires a running worker at the same origin or a configured API base URL before generation can work.
+## Main components
 
-## Project files
-- `web/`: web interface
-- `worker/`: rendering API and video pipeline
-- `supabase/migrations/`: planned generation history and storage schema
-- `docs/DEPLOYMENT.md`: deployment instructions
+- **Web interface:** prompt-to-video user experience.
+- **Rendering API:** Python worker responsible for accepting and processing generation jobs.
+- **Video pipeline:** rendering and media-processing logic in the worker.
+- **Deployment boundary:** frontend can be hosted on Vercel; long-running worker requires a persistent compute service.
 
+## Technology
 
-## Portfolio
+| Technology | Role |
+|---|---|
+| HTML, CSS and JavaScript | Frontend interface |
+| Vercel | Frontend deployment |
+| Python / Flask | Rendering worker API |
+| Video-processing dependencies | Rendering pipeline; see worker requirements |
+| Supabase migrations | Planned generation-history / storage schema |
 
-Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/cineflow-ai/
+## Architecture
 
-Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
+```text
+Browser
+  │ prompt / request
+  ▼
+Web frontend (Vercel)
+  │ API request
+  ▼
+Python rendering worker
+  │
+  ├── Validate job
+  ├── Render video
+  └── Return job result / status
+          │
+          ▼
+      Generated media
+```
 
-## Live deployment
+The diagram represents the intended frontend-to-worker boundary. End-to-end generation requires the worker to be deployed and configured.
 
-- **Frontend:** https://cineflow-ai-six.vercel.app/
+## Run locally
+
+### Frontend
+
+The frontend is located in `web/`. Serve the static files locally or use the project's configured development tooling.
+
+### Worker
+
+The worker source is in `worker/`. Install dependencies from its requirements file, configure the API base URL and run the Flask application according to the worker entry point. Keep service credentials in environment variables, never in committed source.
+
+## Live frontend
+
+- **Website:** https://cineflow-ai-six.vercel.app/
 - **Portfolio overview:** https://srujan-portfolio-dun.vercel.app/projects/cineflow-ai/
 
-The frontend requires a separately running rendering worker for video generation. A deployed frontend does not imply that the worker or end-to-end generation pipeline is operational.
+## Current limitations
+
+The frontend deployment alone does not confirm that video generation works. The worker must be deployed, reachable and configured at the expected API URL. Backend source and processing infrastructure have been identified as separate deployment requirements.
+
+## Roadmap
+
+- Complete and verify the rendering worker.
+- Add asynchronous job status and progress updates.
+- Store generated media in managed object storage.
+- Add job history, retries and cancellation.
+- Add quotas, validation, observability and resource limits.
+- Test complete generation from browser request through final media delivery.
+
+## Author
+
+**Srujan** · [GitHub](https://github.com/Srujan3208)
