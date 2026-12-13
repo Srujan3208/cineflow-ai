@@ -17,3 +17,10 @@ The frontend source and Vercel configuration are committed. Backend source is st
 - `worker/`: rendering API and video pipeline
 - `supabase/migrations/`: planned generation history and storage schema
 - `docs/DEPLOYMENT.md`: deployment instructions
+
+
+## Portfolio
+
+Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/cineflow-ai/
+
+Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
